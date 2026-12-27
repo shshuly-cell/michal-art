@@ -468,6 +468,7 @@ function open(i){
  if (!shown.length) return;
  cur = (i + shown.length) % shown.length; const w = shown[cur];
  $("bpic").innerHTML = w.img ? `<img src="${blob(w.img)}" alt="${esc(w.title)}">` : "";
+ if (w.fb && window.__mFull) window.__mFull(w.fb, $("bpic").querySelector("img"));
  $("bt").textContent = w.title;
  const d = [["סדרה", w.series], ["שנה", w.year], ["טכניקה", w.tech], ["גודל", w.size], ["מחיר", w.status === "available" ? w.price : ""]].filter(([, v]) => v);
  $("bdl").innerHTML = d.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("") + `<dt>מצב</dt><dd>${tag(w.status)}</dd>`;
@@ -704,6 +705,11 @@ else {
  let list = [];
  const push = () => window.__mSetFb && window.__mSetFb(list);
  addEventListener("m-ready", push);
+ const fullCache = new Map();
+ window.__mFull = async (id, el) => {
+  try { if (!fullCache.has(id)) { const d = await F.getDoc(F.doc(db, "full", id)); fullCache.set(id, d.exists() ? d.data().img : ""); }
+   const src = fullCache.get(id); if (src && el && el.isConnected) el.src = src; } catch (e) {}
+ };
  F.onSnapshot(F.query(col, F.orderBy("order", "desc")), s => {
   list = s.docs.map(d => { const v = d.data(); return { id: "fb-" + d.id, fb: d.id, title: v.title || "ציור", img: v.img, status: v.status || "" }; });
   push();
@@ -720,13 +726,13 @@ else {
   catch (e) { if (/popup/.test(e.code || "")) A.signInWithRedirect(auth, p); else msg("הכניסה לא הצליחה: " + (e.code || e.message)); }
  };
  $("admOut").onclick = () => A.signOut(auth);
- const shrink = file => new Promise((res, rej) => {
+ const shrink = (file, max0, limit) => new Promise((res, rej) => {
   const url = URL.createObjectURL(file), im = new Image();
-  im.onload = () => { URL.revokeObjectURL(url); let max = 1600, q = 0.85, out;
+  im.onload = () => { URL.revokeObjectURL(url); let max = max0, q = 0.85, out;
    do { const k = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement("canvas");
     c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
     out = c.toDataURL("image/jpeg", q); max = Math.round(max * 0.85); q = Math.max(0.6, q - 0.05);
-   } while (out.length > 900000 && max > 400);
+   } while (out.length > limit && max > 200);
    res(out); };
   im.onerror = () => { URL.revokeObjectURL(url); rej(new Error("bad image")); };
   im.src = url;
@@ -737,9 +743,10 @@ else {
   for (const [i, f] of files.entries()) {
    msg("מעלה " + (i + 1) + " מתוך " + files.length + "...");
    try {
-    const img = await shrink(f);
+    const img = await shrink(f, 480, 80000), full = await shrink(f, 1600, 900000);
     const name = files.length === 1 && $("admTitle").value.trim() ? $("admTitle").value.trim() : f.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim();
-    await F.addDoc(col, { title: name.slice(0, 120) || "ציור", img, order: Date.now() + i, status: $("admStatus").value });
+    const ref = await F.addDoc(col, { title: name.slice(0, 120) || "ציור", img, order: Date.now() + i, status: $("admStatus").value });
+    await F.setDoc(F.doc(db, "full", ref.id), { img: full });
     done++;
    } catch (err) { bad++; console.warn(err); }
   }
@@ -750,7 +757,7 @@ else {
   const b = e.target.closest("[data-del]"); if (!b) return;
   e.preventDefault(); e.stopPropagation();
   if (!confirm("למחוק את הציור מהאתר?")) return;
-  try { await F.deleteDoc(F.doc(db, "paintings", b.dataset.del)); } catch (err) { alert("המחיקה לא הצליחה."); }
+  try { await F.deleteDoc(F.doc(db, "paintings", b.dataset.del)); await F.deleteDoc(F.doc(db, "full", b.dataset.del)).catch(() => {}); } catch (err) { alert("המחיקה לא הצליחה."); }
  }, true);
 }
 if (location.hash === "#admin") openPanel();
