@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מיכל · ציורים</title>
+<meta name="description" content="נופים עירוניים מופשטים, אור ירושלמי וצבעים חמים, בשמן ובאקריליק על בד.">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="מיכל · ציורים">
+<meta property="og:description" content="נופים עירוניים מופשטים, אור ירושלמי וצבעים חמים, בשמן ובאקריליק על בד.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2750%27 fill=%27%233b2350%27/%3E%3Cpath d=%27M22 68C30 30 45 30 50 55S70 80 78 30%27 stroke=%27%23f0b429%27 stroke-width=%278%27 fill=%27none%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;700&display=swap">
+<style>
+
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#150f1c);--ink:light-dark(#1d1426,#f3eef8);--soft:light-dark(#5b4f66,#c4b8d0);
+--plum:light-dark(#3b2350,#2a1838);--plumink:#f6f0fb;--sun:#f0b429;--panel:light-dark(#f3eef7,#211a2b);--line:light-dark(#e2d9ea,#3a2f47);
+--sold:light-dark(#9b2c3c,#ff8a9a);--ok:light-dark(#1f6b4a,#7fd8ad)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Heebo,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Frank Ruhl Libre",Georgia,serif;line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(30px,4vw,44px)}
+a{color:inherit}
+img{max-width:100%}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,.btn{font:inherit;cursor:pointer;min-height:44px;border-radius:999px;padding:0 20px;border:1.5px solid currentColor;background:none;color:inherit;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn.main{background:var(--sun);color:#1d1426;border-color:var(--sun);font-weight:700}
+button:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.note{font-size:13.5px;color:var(--soft)}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;background:var(--plum);color:var(--plumink)}
+header .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:none}
+.logo{font-family:"Frank Ruhl Libre",serif;font-size:24px;font-weight:700;text-decoration:none;white-space:nowrap}
+.logo span{color:var(--sun)}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;padding:10px 10px;border-radius:8px;font-size:15.5px}
+nav a:hover{background:#ffffff1a}
+#lang{min-height:40px;padding:0 14px;font-size:14px;flex:none}
+
+/* hero */
+.hero{background:var(--plum);color:var(--plumink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:stretch;min-height:min(78vh,640px)}
+.hero .txt{padding:clamp(28px,5vw,72px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:18px}
+.hero h1{font-size:clamp(40px,6vw,64px)}
+.hero p{font-size:18px;max-width:34ch;margin:0;color:#e4d8ef}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.hero svg{width:100%;height:100%;display:block;min-height:320px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero svg{height:340px}.hero .txt{order:2}}
+
+/* gallery */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 26px}
+.chips button{min-height:40px;font-size:15px;border-color:var(--line)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:clamp(18px,2.5vw,32px)}
+.card{all:unset;cursor:pointer;display:block}
+.card:focus-visible{outline:3px solid var(--sun);outline-offset:6px}
+.frame{background:var(--panel);padding:14px;border-radius:4px;transition:transform .2s}
+.card:hover .frame{transform:translateY(-3px)}
+.frame svg,.frame img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;box-shadow:0 10px 24px -12px #1d142670}
+.meta{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 2px 0}
+.meta b{font-family:"Frank Ruhl Libre",serif;font-size:20px;font-weight:500}
+.meta small{display:block;color:var(--soft);font-size:14px}
+.tag{font-size:13px;font-weight:700;white-space:nowrap}
+.tag.sold{color:var(--sold)}.tag.ok{color:var(--ok)}
+.tag.sold::before,.tag.ok::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-inline-end:6px}
+
+/* about */
+.about{background:var(--panel)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:center}
+.mark{aspect-ratio:1;max-width:340px;width:100%;border-radius:50%;background:var(--plum);display:grid;place-items:center}
+.mark svg{width:62%}
+.about blockquote{font-family:"Frank Ruhl Libre",serif;font-size:clamp(22px,2.6vw,28px);line-height:1.35;margin:0 0 18px}
+.blank{border-bottom:1.5px dashed var(--soft);color:var(--soft)}
+@media(max-width:760px){.about .wrap{grid-template-columns:1fr}.mark{max-width:200px}}
+
+/* exhibitions */
+.tl{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:16px;padding:16px 0;border-top:1px solid var(--line);align-items:baseline}
+.tl .y{font-family:"Frank Ruhl Libre",serif;font-size:24px;color:var(--plum)}
+:root[data-theme=dark] .tl .y{color:var(--sun)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tl .y{color:var(--sun)}}
+.tl .k{font-size:14px;color:var(--soft)}
+@media(max-width:520px){.tl li{grid-template-columns:64px minmax(0,1fr)}.tl .k{grid-column:2}}
+
+/* commission */
+.comm{background:var(--sun);color:#1d1426}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:22px;margin-top:24px}
+.steps div{border-top:3px solid #1d1426;padding-top:14px}
+.steps b{display:block;font-family:"Frank Ruhl Libre",serif;font-size:22px;margin-bottom:4px}
+
+/* contact */
+.contact{background:var(--plum);color:var(--plumink)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
+.ways{display:grid;gap:12px;margin-top:10px}
+.ways div{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #ffffff2a;flex-wrap:wrap}
+.ways span:first-child{color:#cdbedb}
+.msg{background:#ffffff12;border-radius:10px;padding:18px}
+.msg textarea{width:100%;min-height:140px;font:16px/1.5 Heebo,sans-serif;border-radius:8px;border:1px solid #ffffff40;background:#00000030;color:inherit;padding:12px;resize:vertical}
+.msg .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+@media(max-width:760px){.contact .wrap{grid-template-columns:1fr}}
+
+footer{background:var(--plum);color:#cdbedb;border-top:1px solid #ffffff22;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* lightbox */
+#box{position:fixed;inset:0;z-index:50;background:#120b18e6;display:none;align-items:center;justify-content:center;padding:16px}
+#box.on{display:flex}
+#box .in{background:var(--bg);color:var(--ink);border-radius:10px;max-width:980px;width:100%;max-height:calc(100% - 16px);overflow:auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+#box .pic{background:var(--panel);padding:20px;display:grid;place-items:center}
+#box .pic svg,#box .pic img{width:100%;aspect-ratio:4/5;object-fit:contain;display:block}
+#box .det{padding:24px;display:flex;flex-direction:column;gap:14px}
+#box dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:0}
+#box dt{color:var(--soft)}#box dd{margin:0}
+#box .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#box .nav2{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
+@media(max-width:720px){#box .in{grid-template-columns:1fr}}
+
+[hidden]{display:none!important}
+img{-webkit-user-drag:none;user-select:none}
+body.wm .frame,body.wm #box .pic{position:relative}
+body.wm .frame::after,body.wm #box .pic::after{content:var(--wm,"");position:absolute;bottom:22px;inset-inline-start:22px;color:#fff;opacity:.75;font:700 14px Heebo,sans-serif;text-shadow:0 1px 3px #000a;pointer-events:none}
+#box .share{font-size:14px;min-height:40px}
+.ways a{color:var(--sun)}
+#bar details{flex-basis:100%}
+/* edit mode */
+#editBtn{min-height:40px;padding:0 16px;font-size:14px;flex:none;border-color:var(--sun);color:var(--sun)}
+#editBtn[aria-pressed=true]{background:var(--sun);color:#1d1426}
+#bar{display:none;background:var(--sun);color:#1d1426;padding:10px max(5vw,16px);font-size:15px;gap:12px;align-items:center;flex-wrap:wrap;position:sticky;top:60px;z-index:19}
+body.ed #bar{display:flex}
+#bar b{font-weight:700}
+.sl{display:grid;gap:2px;font-size:13px}.sl input:not([type]){font:16px Heebo,sans-serif;min-height:40px;padding:4px 8px;border-radius:6px;border:1px solid #1d142640;background:#fff;color:#1d1426}
+#saved{margin-inline-start:auto;font-weight:700}
+body.ed a[data-k]{outline:none;cursor:pointer}
+body.ed :not(a)[data-k]{outline:2px dashed var(--sun);outline-offset:4px;border-radius:4px;cursor:text}
+body.ed :not(a)[data-k]:focus{outline-style:solid}
+.only-ed{display:none!important}
+body.ed .only-ed{display:inline-flex!important}
+body.ed .only-ed.blk{display:block!important}
+.hero{position:relative}
+.hero .pic{position:relative;min-height:320px}
+.hero .pic img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
+.heroTools{position:absolute;bottom:14px;inset-inline-start:14px;gap:8px;flex-wrap:wrap}
+.heroTools label,.heroTools button{background:#1d1426d9;color:#fff;border-color:#fff}
+@media(max-width:760px){.hero .pic{height:340px}}
+.card{position:relative}
+.tools{position:absolute;top:22px;inset-inline-end:22px;gap:6px}
+.tools button{min-height:40px;padding:0 12px;background:#1d1426e6;color:#fff;border-color:#1d1426;font-size:14px}
+.add{border:2px dashed var(--soft);border-radius:4px;aspect-ratio:4/5.6;display:none;place-items:center;text-align:center;color:var(--soft);cursor:pointer;padding:20px;font-size:17px}
+body.ed .add{display:grid}
+.add:focus-within{outline:3px solid var(--sun)}
+.empty{grid-column:1/-1;padding:40px 0;color:var(--soft);font-size:18px}
+.tl input{font:inherit;width:100%;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.tl li.edrow{grid-template-columns:90px minmax(0,1fr) minmax(0,.8fr) auto;align-items:center}
+@media(max-width:620px){.tl li.edrow{grid-template-columns:1fr 1fr}}
+.cedit{display:none;gap:10px;margin-top:14px}
+body.ed .cedit{display:grid}
+.cedit label{display:grid;gap:4px;font-size:14px;color:#cdbedb}
+.cedit input{font:16px Heebo,sans-serif;min-height:44px;padding:6px 10px;border-radius:6px;border:1px solid #ffffff40;background:#00000030;color:#fff}
+#ed{position:fixed;inset:0;z-index:60;background:#120b18e6;display:none;align-items:center;justify-content:center;padding:16px}
+#ed.on{display:flex}
+#ed form{background:var(--bg);color:var(--ink);border-radius:10px;max-width:760px;width:100%;max-height:calc(100% - 16px);overflow:auto;padding:22px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px}
+#ed .pv img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;background:var(--panel)}
+#ed .fs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#ed label{display:grid;gap:4px;font-size:14px;color:var(--soft)}
+#ed label.w{grid-column:1/-1}
+#ed input,#ed select,#ed textarea{font:16px Heebo,sans-serif;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+#ed textarea{min-height:90px;resize:vertical}
+#ed .acts{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#fdel{margin-inline-start:auto;color:var(--sold)}
+@media(max-width:620px){#ed form{grid-template-columns:1fr}#ed .fs{grid-template-columns:1fr}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#msgTop{background:var(--panel);padding:10px max(5vw,16px);font-size:14px;color:var(--soft);display:none}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap">
+  <a class="logo" href="#top" data-k="logo">מיכל · ציורים</a>
+  <nav aria-label="ניווט">
+   <a href="#gallery" data-k="n1">גלריה</a>
+   <a href="#about" data-k="n2">אודות</a>
+   <a href="#shows" data-k="n3">תערוכות</a>
+   <a href="#commission" data-k="n4">ציור בהזמנה</a>
+   <a href="#contact" data-k="n5">יצירת קשר</a>
+  </nav>
+  <button id="editBtn" type="button" aria-pressed="false" hidden>עריכת האתר</button>
+ </div>
+</header>
+<div id="bar" role="status"><b>מצב עריכה.</b> <span>לוחצים על כל טקסט עם מסגרת צהובה ומשנים אותו. לציורים יש כפתורים על כל תמונה.</span><details id="lnk"><summary style="cursor:pointer;font-weight:700">שינוי השמות בתפריט ובכפתורים</summary><div id="lnkF" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:8px"></div></details><details id="setD"><summary style="cursor:pointer;font-weight:700">הגדרות פרסום וקישורים</summary><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:8px">
+<label class="sl">כתובת האתר אחרי ההעלאה<input id="sUrl" dir="ltr" placeholder="https://michal-art.netlify.app"></label>
+<label class="sl">תיאור קצר לגוגל<input id="sDesc"></label>
+<label class="sl">קישור לאינסטגרם (לא חובה)<input id="sIg" dir="ltr" placeholder="https://"></label>
+<label class="sl">קישור לפייסבוק (לא חובה)<input id="sFb" dir="ltr" placeholder="https://"></label>
+<label class="sl" style="display:flex;align-items:center;gap:8px"><input id="sWm" type="checkbox" style="width:22px;height:22px">שם קטן על התמונות (נגד העתקה)</label>
+</div></details>
+<button type="button" id="exp" class="btn" style="min-height:40px;border-color:#1d1426">הורדת האתר לפרסום (zip)</button><span id="saved"></span></div>
+<div id="msgTop"></div>
+
+<section class="hero" id="top">
+ <div class="txt">
+  <h1 data-k="hTitle">ציורים של מיכל</h1>
+  <p data-k="hSub">נופים עירוניים מופשטים, אור ירושלמי וצבעים חמים, בשמן ובאקריליק על בד.</p>
+  <div class="row">
+   <a class="btn main" href="#gallery" data-k="hCta">לגלריה</a>
+   <a class="btn" href="#contact" data-k="hCta2">לשאול על ציור</a>
+  </div>
+ </div>
+ <div class="pic" id="heroPic">
+  <svg viewBox="0 0 800 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="איור: נוף עירוני מופשט בצהוב ובסגול">
+  <defs>
+   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2a63"/><stop offset=".55" stop-color="#b0628f"/><stop offset="1" stop-color="#f3c45a"/></linearGradient>
+   <linearGradient id="st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6dc9a"/><stop offset="1" stop-color="#e3b25c"/></linearGradient>
+   <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6c3f7d"/><stop offset="1" stop-color="#3b2350"/></linearGradient>
+  </defs>
+  <rect width="800" height="560" fill="url(#sky)"/>
+  <circle cx="590" cy="170" r="70" fill="#ffd76a" opacity=".9"/>
+  <g fill="#fff" opacity=".28"><ellipse cx="200" cy="110" rx="130" ry="26"/><ellipse cx="300" cy="135" rx="90" ry="18"/><ellipse cx="660" cy="80" rx="110" ry="20"/></g>
+  <path d="M0 360 Q150 300 300 340 T620 320 T800 330 V560 H0Z" fill="#8a5a9a" opacity=".55"/>
+  <!-- far city -->
+  <g fill="#c98fb0" opacity=".75"><rect x="40" y="300" width="60" height="80"/><rect x="110" y="285" width="40" height="95"/><rect x="520" y="290" width="70" height="90"/><rect x="700" y="295" width="60" height="85"/><path d="M640 300a28 28 0 0 1 56 0v80h-56z"/></g>
+  <!-- citadel tower -->
+  <g>
+   <rect x="250" y="190" width="70" height="230" fill="url(#st)"/>
+   <rect x="250" y="190" width="22" height="230" fill="#f9e7b6"/>
+   <rect x="242" y="176" width="86" height="18" fill="#e9bd66"/>
+   <rect x="258" y="140" width="54" height="38" fill="#f1cf82"/>
+   <path d="M262 140 Q285 96 308 140Z" fill="#d79c4a"/>
+   <rect x="283" y="80" width="4" height="34" fill="#3b2350"/>
+   <g fill="#3b2350" opacity=".7"><rect x="276" y="222" width="10" height="22" rx="5"/><rect x="276" y="282" width="10" height="22" rx="5"/></g>
+  </g>
+  <!-- walls -->
+  <g>
+   <rect x="0" y="380" width="800" height="70" fill="#e7b964"/>
+   <path d="M0 380h800v12H0z" fill="#f7dc98"/>
+   <g fill="#e7b964">
+    <rect x="0" y="366" width="24" height="16"/><rect x="48" y="366" width="24" height="16"/><rect x="96" y="366" width="24" height="16"/><rect x="144" y="366" width="24" height="16"/><rect x="192" y="366" width="24" height="16"/><rect x="336" y="366" width="24" height="16"/><rect x="384" y="366" width="24" height="16"/><rect x="432" y="366" width="24" height="16"/><rect x="480" y="366" width="24" height="16"/><rect x="528" y="366" width="24" height="16"/><rect x="576" y="366" width="24" height="16"/><rect x="624" y="366" width="24" height="16"/><rect x="672" y="366" width="24" height="16"/><rect x="720" y="366" width="24" height="16"/><rect x="768" y="366" width="24" height="16"/>
+   </g>
+   <path d="M420 450v-38a26 26 0 0 1 52 0v38z" fill="#4a2a63"/>
+  </g>
+  <!-- dome building -->
+  <g><rect x="500" y="300" width="110" height="82" fill="#f2cf86"/><path d="M515 300a40 40 0 0 1 80 0z" fill="#9b5aa6"/><rect x="500" y="300" width="30" height="82" fill="#fae6b4"/></g>
+  <!-- cypresses -->
+  <g fill="#3d2a52"><path d="M180 380c-14-40-10-90 6-120 16 30 20 80 6 120z"/><path d="M690 382c-12-34-8-76 5-102 13 26 17 68 5 102z"/></g>
+  <!-- foreground hill with brush texture -->
+  <path d="M0 450 Q200 420 400 448 T800 440 V560 H0Z" fill="url(#hill)"/>
+  <g stroke="#f0b429" stroke-width="3" stroke-linecap="round" opacity=".55" fill="none">
+   <path d="M40 490q40-10 80 0"/><path d="M180 510q50-12 100 0"/><path d="M360 485q40-8 70 2"/><path d="M520 505q60-14 110 0"/><path d="M680 488q40-8 80 0"/>
+  </g>
+  <g stroke="#fff" stroke-width="2" opacity=".25" stroke-linecap="round"><path d="M60 230l40-6"/><path d="M420 200l60-8"/><path d="M700 240l50-6"/></g>
+ </svg>
+  <div class="heroTools only-ed">
+   <label class="btn" for="heroFile">החלפת התמונה הראשית</label>
+   <input type="file" id="heroFile" accept="image/*" class="vh">
+   <button type="button" id="heroReset">חזרה לאיור</button>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="gallery">
+ <div class="wrap">
+  <h2 data-k="gTitle">גלריה</h2>
+  <div class="chips" id="series" role="group" aria-label="סינון"></div>
+  <div class="grid" id="list"><p class="empty">טוען את הציורים...</p></div>
+ </div>
+</section>
+
+<section class="band about" id="about">
+ <div class="wrap">
+  <div class="mark" aria-hidden="true">
+   <svg viewBox="0 0 200 200"><path d="M40 140 C60 60 90 60 100 110 S140 160 160 60" stroke="#f0b429" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="160" cy="52" r="10" fill="#f6f0fb"/></svg>
+  </div>
+  <div>
+   <h2 data-k="aTitle">אודות</h2>
+   <blockquote data-k="aQuote">כאן יבוא משפט קצר של מיכל על מה שהיא מחפשת בציור.</blockquote>
+   <p data-k="aBio">כאן יבוא סיפור קצר: ממתי מיכל מציירת, איפה למדה, באילו חומרים היא עובדת ומה מעורר בה השראה. שלוש עד חמש שורות מספיקות.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="shows">
+ <div class="wrap">
+  <h2 data-k="sTitle">תערוכות ומכירות</h2>
+  <ul class="tl" id="tl"></ul>
+  <button type="button" id="addShow" class="btn only-ed" style="margin-top:14px">הוספת תערוכה</button>
+ </div>
+</section>
+
+<section class="band comm" id="commission">
+ <div class="wrap">
+  <h2 data-k="cTitle">ציור בהזמנה אישית</h2>
+  <p data-k="cSub">ציור לבית, למתנה או לאירוע משפחתי, בגודל ובצבעים שמתאימים לחדר.</p>
+  <div class="steps">
+   <div><b data-k="c1">שיחה</b><span data-k="c1t">מספרים מה רוצים: נושא, גודל, צבעי החדר.</span></div>
+   <div><b data-k="c2">סקיצה</b><span data-k="c2t">מיכל שולחת סקיצה וצבעים לאישור.</span></div>
+   <div><b data-k="c3">ציור</b><span data-k="c3t">עבודה על הבד, עם עדכון באמצע הדרך.</span></div>
+   <div><b data-k="c4">מסירה</b><span data-k="c4t">איסוף או משלוח, עם תעודה חתומה.</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band contact" id="contact">
+ <div class="wrap">
+  <div>
+   <h2 data-k="kTitle">יצירת קשר</h2>
+   <p data-k="kSub">לשאלות על ציור, מחיר או הזמנה אישית.</p>
+   <div class="ways" id="ways"></div>
+   <div class="cedit">
+    <label>טלפון<input id="cPhone" type="tel" dir="ltr"></label>
+    <label>וואטסאפ (מספר)<input id="cWa" type="tel" dir="ltr"></label>
+    <label>מייל<input id="cEmail" type="email" dir="ltr"></label>
+    <label>אזור<input id="cArea" type="text"></label>
+   </div>
+  </div>
+  <div class="msg">
+   <label for="enq">ההודעה שלכם</label>
+   <textarea id="enq" placeholder="שלום מיכל, אשמח לשמוע על הציור..."></textarea>
+   <div class="row">
+    <button type="button" id="copy" class="btn main">העתקת ההודעה</button>
+    <a id="wa" class="btn" target="_blank" rel="noopener" hidden>שליחה בוואטסאפ</a>
+    <span id="cnote" class="note" style="color:#cdbedb" aria-live="polite"></span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer class="band" style="padding-block:22px">
+ <div class="wrap">
+  <span>© <span id="yr"></span> <span data-k="fRights">מיכל. כל הזכויות שמורות. אין להעתיק את הציורים ללא רשות.</span></span>
+  <a href="#top" data-k="fTop">חזרה למעלה</a>
+ </div>
+</footer>
+
+<div id="box" role="dialog" aria-modal="true" aria-labelledby="bt">
+ <div class="in">
+  <div class="pic" id="bpic"></div>
+  <div class="det">
+   <div class="top"><h3 id="bt" style="font-size:30px;margin:0"></h3><button type="button" id="bx" aria-label="סגירה">✕</button></div>
+   <dl id="bdl"></dl>
+   <p id="bdesc" style="margin:0;white-space:pre-line"></p>
+   <div class="nav2">
+    <button type="button" class="btn main" id="bask">לשאול על הציור</button>
+    <button type="button" id="bprev">הקודם</button>
+    <button type="button" id="bnext">הבא</button>
+    <button type="button" id="bshare" class="share">העתקת קישור לציור</button><span id="bnote" class="note" aria-live="polite"></span>
+   </div>
+  </div>
+ </div>
+</div>
+
+<div id="ed" role="dialog" aria-modal="true" aria-labelledby="edT">
+ <form id="edForm">
+  <div class="pv">
+   <h3 id="edT" style="font-size:26px">פרטי הציור</h3>
+   <img id="fimg" alt="">
+   <label class="btn" for="ffile" style="margin-top:10px">החלפת תמונה</label>
+   <input type="file" id="ffile" accept="image/*" class="vh">
+  </div>
+  <div class="fs">
+   <label class="w">שם הציור<input id="ft" required></label>
+   <label>סדרה<input id="fs" list="seriesList" placeholder="למשל: ירושלים"></label>
+   <label>שנה<input id="fy" inputmode="numeric"></label>
+   <label>טכניקה<input id="fm" placeholder="למשל: אקריליק על בד"></label>
+   <label>גודל<input id="fz" placeholder="למשל: 60×80 ס״מ"></label>
+   <label>מצב<select id="fst"><option value="available">זמין</option><option value="sold">נמכר</option><option value="shown">הוצג בתערוכה</option><option value="nfs">לא למכירה</option></select></label>
+   <label>מחיר (לא חובה)<input id="fp"></label>
+   <label class="w">כמה מילים על הציור<textarea id="fd"></textarea></label>
+  </div>
+  <div class="acts">
+   <button type="submit" class="btn main">שמירה</button>
+   <button type="button" id="fcancel" class="btn">ביטול</button>
+   <span id="fnote" class="note" aria-live="polite"></span>
+   <button type="button" id="fdel" class="btn">מחיקת הציור</button>
+  </div>
+ </form>
+</div>
+<datalist id="seriesList"></datalist>
+
+<script>window.SITE={"main": {}, "works": [], "shows": []};</script>
+<script id="main">
+{
+const SRC = document.documentElement.outerHTML;
+const SITE = window.SITE || null;
+const $ = i => document.getElementById(i);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ST = {available:"זמין", sold:"נמכר", shown:"הוצג בתערוכה", nfs:"לא למכירה"};
+const DEF = {}; document.querySelectorAll("[data-k]").forEach(e => DEF[e.dataset.k] = e.textContent);
+const heroSvg = $("heroPic").querySelector("svg");
+
+let db = null, assets = null, canEdit = false, editing = false, ready = false;
+let main = {}, mainExists = false, works = [], shows = [], filt = "all", shown = [], cur = 0, edId = null, edImg = null;
+let q = Promise.resolve();
+const queue = fn => (q = q.then(fn).then(() => flash("נשמר"), e => flash(e && e.code === "quota_exceeded" ? "האחסון מלא, לא נשמר" : "לא נשמר, נסו שוב")));
+let ft; const flash = t => { $("saved").textContent = t; clearTimeout(ft); ft = setTimeout(() => $("saved").textContent = "", 2500); };
+const blob = id => /^(data:|images\/)/.test(String(id)) ? id : "/_blob/" + encodeURIComponent(id);
+const SET = () => main.settings || {};
+const https = u => /^https:\/\/[^\s"<>]+$/.test(String(u || "").trim());
+
+/* ---------- render ---------- */
+function applyTexts(){
+ const t = main.texts || {};
+ document.querySelectorAll("[data-k]").forEach(e => { if (e === document.activeElement) return; const v = t[e.dataset.k]; e.textContent = v ? v : DEF[e.dataset.k]; });
+ const old = $("heroPic").querySelector("img");
+ if (main.heroImg){ if (!old || old.dataset.id !== main.heroImg){ old?.remove(); const im = document.createElement("img"); im.src = blob(main.heroImg); im.alt = "ציור"; im.dataset.id = main.heroImg; $("heroPic").prepend(im); } heroSvg.style.display = "none"; }
+ else { old?.remove(); heroSvg.style.display = ""; }
+}
+const tag = s => `<span class="tag ${s === "sold" ? "sold" : s === "available" ? "ok" : ""}">${ST[s] || ""}</span>`;
+const sub = w => [w.year, w.tech, w.size].filter(Boolean).join(" · ") || w.series || "";
+function renderChips(){
+ const ser = [...new Set(works.map(w => (w.series || "").trim()).filter(Boolean))];
+ $("seriesList").innerHTML = ser.map(s => `<option value="${esc(s)}">`).join("");
+ if (filt !== "all" && filt !== "avail" && !ser.includes(filt)) filt = "all";
+ const opts = [["all", "הכול"], ...ser.map(s => [s, s]), ["avail", "זמינים"]];
+ $("series").innerHTML = works.length ? opts.map(([k, n]) => `<button type="button" data-f="${esc(k)}" aria-pressed="${k === filt}">${esc(n)}</button>`).join("") : "";
+}
+function renderGrid(){
+ renderChips();
+ shown = works.filter(w => filt === "all" || (filt === "avail" ? w.status === "available" : (w.series || "").trim() === filt));
+ const add = `<label class="add" for="addFile"><span><b style="font-size:40px;display:block">+</b>הוספת ציורים<br><small>אפשר לבחור כמה תמונות יחד</small></span><input type="file" id="addFile" accept="image/*" multiple class="vh"></label>`;
+ const cards = shown.map((w, i) => `<div class="card" style="position:relative"><button type="button" class="card" data-i="${i}" aria-label="${esc(w.title)}"><div class="frame">${w.img ? `<img src="${blob(w.img)}" alt="${esc(w.title)}" loading="lazy">` : ""}</div><div class="meta"><div><b>${esc(w.title)}</b><small>${esc(sub(w))}</small></div>${tag(w.status)}</div></button><div class="tools only-ed"><button type="button" data-e="${esc(w.id)}">עריכה</button><button type="button" data-m="${esc(w.id)}" data-d="-1" aria-label="הזזה קדימה">→</button><button type="button" data-m="${esc(w.id)}" data-d="1" aria-label="הזזה אחורה">←</button></div></div>`).join("");
+ const empty = works.length ? "" : `<p class="empty">${canEdit ? "עדיין אין ציורים. לוחצים על \"עריכת האתר\" ואז על הוספת ציורים." : "הציורים יעלו בקרוב."}</p>`;
+ $("list").innerHTML = (canEdit ? add : "") + cards + empty;
+ $("addFile")?.addEventListener("change", e => addWorks([...e.target.files]));
+}
+let showsDirty = false;
+function renderShows(){
+ if ($("tl").contains(document.activeElement)){ showsDirty = true; return; }
+ showsDirty = false;
+ if (editing) $("tl").innerHTML = shows.map(s => `<li class="edrow" data-id="${esc(s.id)}"><input data-f="year" value="${esc(s.year)}" placeholder="שנה" aria-label="שנה"><input data-f="name" value="${esc(s.name)}" placeholder="שם התערוכה או המכירה" aria-label="שם"><input data-f="place" value="${esc(s.place)}" placeholder="מקום · עיר" aria-label="מקום"><button type="button" data-x="${esc(s.id)}" aria-label="מחיקה">✕</button></li>`).join("");
+ else $("tl").innerHTML = shows.length ? shows.map(s => `<li><span class="y">${esc(s.year)}</span><span>${esc(s.name)}</span><span class="k">${esc(s.place)}</span></li>`).join("") : `<li><span class="k" style="grid-column:1/-1">יתעדכן בקרוב.</span></li>`;
+}
+function waNum(){ let n = String((main.contact || {}).whatsapp || "").replace(/\D/g, ""); if (n.startsWith("0")) n = "972" + n.slice(1); return n; }
+function renderContact(){
+ const c = main.contact || {};
+ const s = SET(), lk = (u, t) => https(u) ? `<a href="${esc(u.trim())}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(u);
+ const rows = [["טלפון", c.phone && esc(c.phone)], ["מייל", c.email && `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`], ["אזור", c.area && esc(c.area)], ["אינסטגרם", s.ig && lk(s.ig, "לעמוד באינסטגרם")], ["פייסבוק", s.fb && lk(s.fb, "לעמוד בפייסבוק")]].filter(([, v]) => v);
+ $("ways").innerHTML = rows.length ? rows.map(([k, v]) => `<div><span>${k}</span><span dir="ltr">${v}</span></div>`).join("") : `<div><span>פרטי הקשר יתווספו בקרוב.</span></div>`;
+ for (const [id, k] of [["cPhone","phone"],["cWa","whatsapp"],["cEmail","email"],["cArea","area"]]) if ($(id) !== document.activeElement) $(id).value = c[k] || "";
+ const n = waNum(); $("wa").hidden = !n;
+ if (n) $("wa").href = "https://wa.me/" + n + "?text=" + encodeURIComponent($("enq").value || $("enq").placeholder);
+}
+
+/* ---------- detail ---------- */
+function open(i){
+ if (!shown.length) return;
+ cur = (i + shown.length) % shown.length; const w = shown[cur];
+ $("bpic").innerHTML = w.img ? `<img src="${blob(w.img)}" alt="${esc(w.title)}">` : "";
+ $("bt").textContent = w.title;
+ const d = [["סדרה", w.series], ["שנה", w.year], ["טכניקה", w.tech], ["גודל", w.size], ["מחיר", w.status === "available" ? w.price : ""]].filter(([, v]) => v);
+ $("bdl").innerHTML = d.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("") + `<dt>מצב</dt><dd>${tag(w.status)}</dd>`;
+ $("bdesc").textContent = w.desc || "";
+ $("bask").hidden = w.status === "sold" || w.status === "nfs";
+ $("bnote").textContent = "";
+ $("box").classList.add("on"); $("bx").focus();
+ try { if (location.hash !== "#p-" + w.id) location.hash = "p-" + w.id; } catch (e) {}
+}
+function close(){ if (!$("box").classList.contains("on")) return; $("box").classList.remove("on"); try { if (location.hash.startsWith("#p-")) location.hash = "gallery"; } catch (e) {} }
+function openById(id){ let i = shown.findIndex(w => w.id === id); if (i < 0 && filt !== "all"){ filt = "all"; renderGrid(); i = shown.findIndex(w => w.id === id); } if (i >= 0) open(i); }
+const fromHash = () => { const m = location.hash.match(/^#p-([A-Za-z0-9_-]+)$/); if (m) openById(m[1]); else close(); };
+addEventListener("hashchange", fromHash);
+let hashDone = false;
+const baseUrl = () => { const u = (SET().url || "").trim(); return https(u) ? u.replace(/\/?$/, "/") : location.href.split("#")[0]; };
+
+/* ---------- images ---------- */
+async function shrink(f){
+ try {
+  const b = await createImageBitmap(f); const s = Math.min(1, 2200 / Math.max(b.width, b.height));
+  if (s === 1 && f.size < 3e6) return f;
+  const c = document.createElement("canvas"); c.width = Math.round(b.width * s); c.height = Math.round(b.height * s);
+  c.getContext("2d").drawImage(b, 0, 0, c.width, c.height);
+  return await new Promise(r => c.toBlob(x => r(x || f), "image/jpeg", .88));
+ } catch (e) { return f; }
+}
+async function up(f){ const r = await assets.upload(await shrink(f)); return r.id; }
+async function addWorks(files){
+ if (!files.length || !assets) return;
+ flash("מעלה " + files.length + " תמונות...");
+ let n = works.reduce((m, w) => Math.max(m, w.order || 0), 0);
+ for (const f of files){
+  try { const id = await up(f); n += 1; const title = f.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").slice(0, 80) || "ציור חדש";
+   await queue(() => db.collection("works").add({title, series:"", year:"", tech:"", size:"", status:"available", price:"", desc:"", img:id, order:n}));
+  } catch (e) { flash("תמונה אחת לא עלתה"); }
+ }
+ flash("הועלו. לוחצים על עריכה בכל ציור כדי להוסיף שם ופרטים.");
+}
+
+/* ---------- edit dialog ---------- */
+const F = {ft:"title", fs:"series", fy:"year", fm:"tech", fz:"size", fst:"status", fp:"price", fd:"desc"};
+function edit(id){
+ const w = works.find(x => x.id === id); if (!w) return;
+ edId = id; edImg = w.img || "";
+ for (const k in F) $(k).value = w[F[k]] || (k === "fst" ? "available" : "");
+ $("fimg").src = edImg ? blob(edImg) : ""; $("fnote").textContent = ""; $("fdel").textContent = "מחיקת הציור"; $("fdel").dataset.sure = "";
+ $("ed").classList.add("on"); $("ft").focus();
+}
+$("ffile").addEventListener("change", async e => { const f = e.target.files[0]; if (!f) return; $("fnote").textContent = "מעלה..."; try { edImg = await up(f); $("fimg").src = blob(edImg); $("fnote").textContent = "התמונה הוחלפה. לוחצים שמירה."; } catch (er) { $("fnote").textContent = "התמונה לא עלתה."; } e.target.value = ""; });
+$("edForm").addEventListener("submit", e => {
+ e.preventDefault(); const w = works.find(x => x.id === edId); if (!w) return;
+ const d = {img: edImg, order: w.order || 0}; for (const k in F) d[F[k]] = $(k).value.trim();
+ const oldImg = w.img; queue(() => db.doc("works/" + edId).set(d)).then(() => { if (oldImg && oldImg !== edImg) assets.delete(oldImg).catch(() => {}); });
+ $("ed").classList.remove("on");
+});
+$("fcancel").onclick = () => $("ed").classList.remove("on");
+$("fdel").onclick = () => {
+ if (!$("fdel").dataset.sure){ $("fdel").dataset.sure = "1"; $("fdel").textContent = "בטוחים? לחצו שוב למחיקה"; return; }
+ const w = works.find(x => x.id === edId); $("ed").classList.remove("on");
+ queue(() => db.doc("works/" + edId).delete()).then(() => { if (w && w.img) assets.delete(w.img).catch(() => {}); });
+};
+function move(id, d){
+ const i = works.findIndex(w => w.id === id), j = i + d; if (i < 0 || j < 0 || j >= works.length) return;
+ const a = works[i], b = works[j], oa = a.order || i, ob = b.order || j;
+ const na = oa === ob ? ob + d : ob;
+ queue(() => db.doc("works/" + a.id).update({order: na})); queue(() => db.doc("works/" + b.id).update({order: oa}));
+}
+
+/* ---------- settings ---------- */
+const SP = [["sUrl","url"],["sDesc","desc"],["sIg","ig"],["sFb","fb"],["sWm","wm"]];
+function renderSettings(){
+ const s = SET();
+ for (const [id, k] of SP) if ($(id) !== document.activeElement){ if ($(id).type === "checkbox") $(id).checked = !!s[k]; else $(id).value = s[k] || ""; }
+ document.body.classList.toggle("wm", !!s.wm);
+ document.documentElement.style.setProperty("--wm", JSON.stringify("© " + ((main.texts || {}).logo || DEF.logo).trim()));
+}
+SP.forEach(([id, k]) => $(id).addEventListener("change", () => { const v = $(id).type === "checkbox" ? $(id).checked : $(id).value.trim(); if (v !== (SET()[k] ?? (k === "wm" ? false : ""))) saveMain({settings: {[k]: v}}); }));
+
+/* ---------- link labels ---------- */
+function renderLinks(){
+ const t = main.texts || {};
+ $("lnkF").innerHTML = [...document.querySelectorAll("a[data-k]")].map(a => `<label style="display:grid;gap:2px;font-size:13px">${esc(DEF[a.dataset.k])}<input data-lk="${a.dataset.k}" value="${esc(t[a.dataset.k] || DEF[a.dataset.k])}" style="font:16px Heebo,sans-serif;min-height:40px;padding:4px 8px;border-radius:6px;border:1px solid #1d142640;background:#fff;color:#1d1426"></label>`).join("");
+}
+$("lnkF").addEventListener("change", e => { const k = e.target.dataset.lk; if (!k) return; const v = e.target.value.trim(), nv = v === DEF[k].trim() ? "" : v; if (nv !== ((main.texts || {})[k] || "")) saveMain({texts: {[k]: nv}}); });
+
+/* ---------- export ---------- */
+let downloads = null;
+const loadZip = () => window.JSZip ? Promise.resolve(window.JSZip) : new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"; sc.onload = () => ok(window.JSZip); sc.onerror = no; document.head.append(sc); });
+const xesc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c]));
+async function exportSite(){
+ if (!downloads){ flash("ההורדה לא זמינה כאן. נסו לפתוח את האתר בדפדפן במחשב."); return; }
+ flash("מכין את הקובץ...");
+ let JSZip; try { JSZip = await loadZip(); } catch (e) { flash("לא הצלחתי להכין את הקובץ. נסו שוב."); return; }
+ const zip = new JSZip(), names = {}; let miss = 0, n = 0;
+ for (const id of [...new Set([main.heroImg, ...works.map(w => w.img)].filter(Boolean))]){
+  try { const b = await (await fetch(blob(id))).blob(); const ext = ((b.type.split("/")[1] || "jpg").replace("jpeg", "jpg").replace(/[^a-z0-9]/g, "")) || "jpg"; const nm = "images/" + (++n) + "." + ext; zip.file(nm, b); names[id] = nm; } catch (e) { miss++; }
+ }
+ const data = {main: {...main, heroImg: main.heroImg ? (names[main.heroImg] || "") : ""}, works: works.map(w => ({...w, img: names[w.img] || ""})), shows};
+ const doc = new DOMParser().parseFromString(SRC, "text/html");
+ doc.querySelectorAll("script:not(#main), meta[http-equiv], base, meta[name='claude:search']").forEach(x => x.remove());
+ const t = main.texts || {}, st = SET(), name = (t.logo || DEF.logo).trim(), desc = (st.desc || t.hSub || DEF.hSub).trim();
+ const url = https(st.url) ? st.url.trim().replace(/\/?$/, "/") : "";
+ const ogImg = data.main.heroImg || (data.works.find(w => w.img) || {}).img || "";
+ doc.title = name;
+ const meta = (attr, key, val) => { const m = doc.createElement("meta"); m.setAttribute(attr, key); m.setAttribute("content", val); doc.head.append(m); };
+ meta("name", "description", desc); meta("name", "robots", "index, follow");
+ meta("property", "og:title", name); meta("property", "og:description", desc); meta("property", "og:type", "website"); meta("property", "og:locale", "he_IL");
+ if (url){ meta("property", "og:url", url); const l = doc.createElement("link"); l.rel = "canonical"; l.href = url; doc.head.append(l); if (ogImg) meta("property", "og:image", url + ogImg); }
+ const ld = doc.createElement("script"); ld.type = "application/ld+json";
+ ld.textContent = JSON.stringify({"@context": "https://schema.org", "@type": "WebSite", name, description: desc, url: url || undefined, hasPart: works.map((w, i) => ({"@type": "VisualArtwork", name: w.title, artMedium: w.tech || undefined, dateCreated: w.year || undefined, size: w.size || undefined, image: url && data.works[i].img ? url + data.works[i].img : undefined}))}).replace(/</g, "\\u003c");
+ doc.head.append(ld);
+ const ds = doc.createElement("script"); ds.textContent = "window.SITE=" + JSON.stringify(data).replace(/</g, "\\u003c") + ";";
+ const ms = doc.getElementById("main"); ms.parentNode.insertBefore(ds, ms);
+ zip.file("index.html", "<!DOCTYPE html>\n" + doc.documentElement.outerHTML);
+ zip.file("robots.txt", "User-agent: *\nAllow: /\n" + (url ? "Sitemap: " + url + "sitemap.xml\n" : ""));
+ if (url) zip.file("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>' + xesc(url) + "</loc></url></urlset>\n");
+ const out = await zip.generateAsync({type: "blob"});
+ try { await downloads.save({filename: "michal-site.zip", data: out}); flash(miss ? "הקובץ ירד, אבל " + miss + " תמונות חסרות בו" : "הקובץ ירד: michal-site.zip"); }
+ catch (e) { flash("ההורדה לא הצליחה"); }
+}
+$("exp").onclick = exportSite;
+
+/* ---------- main doc ---------- */
+const saveMain = p => queue(() => mainExists ? db.doc("site/main").update(p) : db.doc("site/main").set(p).then(() => { mainExists = true; }));
+function setEditing(on){
+ editing = on; document.body.classList.toggle("ed", on);
+ $("editBtn").setAttribute("aria-pressed", on); $("editBtn").textContent = on ? "סיום עריכה" : "עריכת האתר";
+ document.querySelectorAll("[data-k]").forEach(e => { if (on && e.tagName !== "A") e.setAttribute("contenteditable", "true"); else e.removeAttribute("contenteditable"); });
+ document.documentElement.style.scrollPaddingTop = on ? "130px" : "";
+ if (on) renderLinks();
+ renderShows();
+}
+document.addEventListener("focusout", e => {
+ const el = e.target;
+ if (editing && el.dataset && el.dataset.k){
+  const k = el.dataset.k, v = el.textContent.replace(/\s+/g, " ").trim(), old = (main.texts || {})[k] || "";
+  const nv = v === DEF[k].trim() ? "" : v;
+  if (!v) el.textContent = DEF[k];
+  if (nv !== old) saveMain({texts: {[k]: nv}});
+ }
+ if (showsDirty && !$("tl").contains(e.relatedTarget)) setTimeout(renderShows, 0);
+});
+document.addEventListener("paste", e => { if (!editing || !e.target.closest?.("[data-k]")) return; e.preventDefault(); document.execCommand("insertText", false, (e.clipboardData || {}).getData?.("text/plain") || ""); });
+document.addEventListener("keydown", e => { if (editing && e.key === "Enter" && e.target.closest?.("[data-k]") && !e.target.closest("[data-k=aBio]")) { e.preventDefault(); e.target.blur(); } });
+for (const [id, k] of [["cPhone","phone"],["cWa","whatsapp"],["cEmail","email"],["cArea","area"]])
+ $(id).addEventListener("change", () => { const v = $(id).value.trim(); if (v !== ((main.contact || {})[k] || "")) saveMain({contact: {[k]: v}}); });
+$("heroFile").addEventListener("change", async e => { const f = e.target.files[0]; if (!f) return; flash("מעלה..."); try { const id = await up(f); saveMain({heroImg: id}); } catch (er) { flash("התמונה לא עלתה"); } e.target.value = ""; });
+$("heroReset").onclick = () => saveMain({heroImg: ""});
+$("tl").addEventListener("change", e => {
+ const li = e.target.closest("li[data-id]"); if (!li) return;
+ const s = shows.find(x => x.id === li.dataset.id); if (!s) return;
+ const d = {year: s.year || "", name: s.name || "", place: s.place || "", order: s.order || 0}; d[e.target.dataset.f] = e.target.value.trim();
+ queue(() => db.doc("shows/" + s.id).set(d));
+});
+$("tl").addEventListener("click", e => { const x = e.target.closest("[data-x]"); if (x) queue(() => db.doc("shows/" + x.dataset.x).delete()); });
+$("addShow").onclick = () => { const n = shows.reduce((m, s) => Math.max(m, s.order || 0), 0) + 1; queue(() => db.collection("shows").add({year:"", name:"", place:"", order:n})); };
+
+/* ---------- events ---------- */
+$("series").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; filt = b.dataset.f; renderGrid(); });
+$("list").addEventListener("click", e => {
+ const ed = e.target.closest("[data-e]"); if (ed) return edit(ed.dataset.e);
+ const mv = e.target.closest("[data-m]"); if (mv) return move(mv.dataset.m, +mv.dataset.d);
+ const c = e.target.closest("button.card"); if (c) open(+c.dataset.i);
+});
+$("bx").onclick = close;
+$("box").addEventListener("click", e => { if (e.target.id === "box") close(); });
+$("ed").addEventListener("click", e => { if (e.target.id === "ed") $("ed").classList.remove("on"); });
+$("bshare").onclick = () => { const u = baseUrl() + "#p-" + shown[cur].id; navigator.clipboard.writeText(u).then(() => $("bnote").textContent = "הקישור הועתק").catch(() => $("bnote").textContent = u); };
+document.addEventListener("contextmenu", e => { if (!editing && e.target.tagName === "IMG") e.preventDefault(); });
+$("bprev").onclick = () => open(cur - 1); $("bnext").onclick = () => open(cur + 1);
+$("bask").onclick = () => { $("enq").value = `שלום מיכל, אשמח לשמוע על הציור "${shown[cur].title}": האם הוא זמין, ומה המחיר?`; renderContact(); close(); $("contact").scrollIntoView(); $("enq").focus(); };
+addEventListener("keydown", e => {
+ if (e.key === "Escape"){ close(); $("ed").classList.remove("on"); }
+ if (!$("box").classList.contains("on")) return;
+ if (e.key === "ArrowLeft") open(cur + 1); if (e.key === "ArrowRight") open(cur - 1);
+});
+$("enq").addEventListener("input", renderContact);
+$("copy").onclick = () => { const v = $("enq").value || $("enq").placeholder; navigator.clipboard.writeText(v).then(() => $("cnote").textContent = "ההודעה הועתקה. אפשר להדביק אותה במייל או בוואטסאפ.").catch(() => $("cnote").textContent = "לא הצלחתי להעתיק. אפשר לסמן את הטקסט ולהעתיק ידנית."); };
+$("editBtn").onclick = () => setEditing(!editing);
+addEventListener("claude:export", e => e.detail.setRows("#list", works.map(w => ({"שם": w.title, "סדרה": w.series, "שנה": w.year, "טכניקה": w.tech, "גודל": w.size, "מצב": ST[w.status] || "", "מחיר": w.price}))));
+$("yr").textContent = new Date().getFullYear();
+renderContact(); renderShows();
+
+/* ---------- connect ---------- */
+const note = t => { $("msgTop").textContent = t; $("msgTop").style.display = t ? "block" : "none"; };
+const timer = setTimeout(() => { if (!ready) note("לא הצלחתי לטעון את תוכן האתר כרגע. אפשר לנסות לפתוח שוב מאוחר יותר."); }, 10000);
+(async () => {
+ if (SITE){ clearTimeout(timer); ready = true; main = SITE.main || {}; works = SITE.works || []; shows = SITE.shows || []; applyTexts(); renderContact(); renderSettings(); renderGrid(); renderShows(); fromHash(); return; }
+ if (typeof claude === "undefined" || !claude.use){ clearTimeout(timer); $("list").innerHTML = `<p class="empty">הציורים יעלו בקרוב.</p>`; return; }
+ db = await claude.use("db");
+ downloads = await claude.use("downloads");
+ if (!db){ clearTimeout(timer); $("list").innerHTML = `<p class="empty">כדי לראות את הציורים צריך להיות מחוברים ל־Claude.</p>`; return; }
+ const user = await claude.use("user");
+ assets = await claude.use("assets");
+ try { canEdit = !!(user && await user.isOwner()); } catch (e) { canEdit = false; }
+ if (!assets) canEdit = false;
+ db.doc("site/main").onSnapshot(s => {
+  main = s.exists ? {...s.data()} : {}; if (!s.metadata.fromCache){ mainExists = s.exists; if (!ready){ ready = true; clearTimeout(timer); note(""); if (canEdit) $("editBtn").hidden = false; } }
+  applyTexts(); renderContact(); renderSettings();
+ }, () => note("חלק מהתוכן לא נטען."));
+ db.collection("works").orderBy("order").onSnapshot(s => { works = s.docs.map(d => ({id: d.id, ...d.data()})); renderGrid(); if (!hashDone && !s.metadata.fromCache){ hashDone = true; fromHash(); } }, () => note("הציורים לא נטענו."));
+ db.collection("shows").orderBy("order").onSnapshot(s => { shows = s.docs.map(d => ({id: d.id, ...d.data()})); renderShows(); }, () => {});
+})();
+}
+</script>
+</body>
+</html>
