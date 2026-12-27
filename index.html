@@ -417,7 +417,7 @@ function renderChips(){
  const ser = [...new Set(works.map(w => (w.series || "").trim()).filter(Boolean))];
  $("seriesList").innerHTML = ser.map(s => `<option value="${esc(s)}">`).join("");
  if (filt !== "all" && filt !== "avail" && !ser.includes(filt)) filt = "all";
- const opts = [["all", "הכול"], ...ser.map(s => [s, s]), ["avail", "זמינים"]];
+ const opts = [["all", "הכול"], ...ser.map(s => [s, s]), ...(works.some(w => w.status) ? [["avail", "זמינים"]] : [])];
  $("series").innerHTML = works.length ? opts.map(([k, n]) => `<button type="button" data-f="${esc(k)}" aria-pressed="${k === filt}">${esc(n)}</button>`).join("") : "";
 }
 function renderGrid(){
