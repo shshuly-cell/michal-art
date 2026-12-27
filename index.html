@@ -399,7 +399,7 @@ let main = {}, mainExists = false, works = [], shows = [], filt = "all", shown =
 let q = Promise.resolve();
 const queue = fn => (q = q.then(fn).then(() => flash("נשמר"), e => flash(e && e.code === "quota_exceeded" ? "האחסון מלא, לא נשמר" : "לא נשמר, נסו שוב")));
 let ft; const flash = t => { $("saved").textContent = t; clearTimeout(ft); ft = setTimeout(() => $("saved").textContent = "", 2500); };
-const blob = id => /^(data:|images\/)/.test(String(id)) ? id : "/_blob/" + encodeURIComponent(id);
+const blob = id => /^(data:|images\/|paintings\/)/.test(String(id)) ? id : "/_blob/" + encodeURIComponent(id);
 const SET = () => main.settings || {};
 const https = u => /^https:\/\/[^\s"<>]+$/.test(String(u || "").trim());
 
@@ -411,7 +411,7 @@ function applyTexts(){
  if (main.heroImg){ if (!old || old.dataset.id !== main.heroImg){ old?.remove(); const im = document.createElement("img"); im.src = blob(main.heroImg); im.alt = "ציור"; im.dataset.id = main.heroImg; $("heroPic").prepend(im); } heroSvg.style.display = "none"; }
  else { old?.remove(); heroSvg.style.display = ""; }
 }
-const tag = s => `<span class="tag ${s === "sold" ? "sold" : s === "available" ? "ok" : ""}">${ST[s] || ""}</span>`;
+const tag = s => !s ? "" : `<span class="tag ${s === "sold" ? "sold" : s === "available" ? "ok" : ""}">${ST[s] || ""}</span>`;
 const sub = w => [w.year, w.tech, w.size].filter(Boolean).join(" · ") || w.series || "";
 function renderChips(){
  const ser = [...new Set(works.map(w => (w.series || "").trim()).filter(Boolean))];
@@ -639,7 +639,16 @@ renderContact(); renderShows();
 const note = t => { $("msgTop").textContent = t; $("msgTop").style.display = t ? "block" : "none"; };
 const timer = setTimeout(() => { if (!ready) note("לא הצלחתי לטעון את תוכן האתר כרגע. אפשר לנסות לפתוח שוב מאוחר יותר."); }, 10000);
 (async () => {
- if (SITE){ clearTimeout(timer); ready = true; main = SITE.main || {}; works = SITE.works || []; shows = SITE.shows || []; applyTexts(); renderContact(); renderSettings(); renderGrid(); renderShows(); fromHash(); return; }
+ if (SITE){ clearTimeout(timer); ready = true; main = SITE.main || {}; works = SITE.works || []; shows = SITE.shows || [];
+  /* paintings folder: every image uploaded to the repo's "paintings" folder shows in the gallery */
+  try {
+   const r = await fetch("https://api.github.com/repos/shshuly-cell/michal-art/contents/paintings", {cache: "no-store"});
+   if (r.ok){
+    const files = (await r.json()).filter(f => f.type === "file" && /\.(jpe?g|png|webp|gif)$/i.test(f.name)).sort((a, b) => a.name.localeCompare(b.name, "he", {numeric: true}));
+    const extra = files.map(f => ({id: "f-" + f.name.replace(/[^\w\u0590-\u05ff-]/g, "_"), img: "paintings/" + encodeURIComponent(f.name), title: f.name.replace(/\.[^.]+$/, "").replace(/^\d+[\s._-]*/, "").replace(/[_-]+/g, " ").trim() || "ציור"}));
+    works = works.concat(extra);
+   }
+  } catch (e) {} applyTexts(); renderContact(); renderSettings(); renderGrid(); renderShows(); fromHash(); return; }
  if (typeof claude === "undefined" || !claude.use){ clearTimeout(timer); $("list").innerHTML = `<p class="empty">הציורים יעלו בקרוב.</p>`; return; }
  db = await claude.use("db");
  downloads = await claude.use("downloads");
